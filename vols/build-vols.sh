@@ -19,7 +19,7 @@
 
 VERSION=7.88.1
 CODE=CURL
-VENDOR=Tachytelic
+VENDOR=Scoexpert
 
 MKVOL=${MKVOL:-/u1/mkvol.sh}
 OUT=${OUT:-/u1/vols/$CODE}
@@ -59,4 +59,4 @@ EOF
 	-e $STAGE.export \
 	-o $OUT \
 	-D curl \
-	-d "curl $VERSION with TLS for SCO OpenServer 5"
+	-d "Scoexpert curl with TLS"
