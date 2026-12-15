@@ -31,31 +31,54 @@ to get files onto the box first, by scp, ftp, CD or floppy.
 
 `vols/` holds a **VOLs distribution**, the format OpenServer's own
 `custom`(ADM) and Software Manager install, and the same format the operating
-system itself ships on. Copy the three `VOL.000.*` files to the SCO box, into
-any directory, then:
+system itself ships on. The same files are on the
+[releases page](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5/releases)
+as `curl-7.88.1-vols.tar.gz`, which is easier to move in one piece.
+
+Copy the three `VOL.000.*` files to the SCO box, into any directory, then:
 
 ```sh
-/etc/custom -i -z /tmp/curl-vols -p Tachytelic:CURL
+/etc/custom -i -z /tmp/curl-vols -p Scoexpert:CURL
 ```
 
 Running `/etc/custom` with no arguments opens the Software Manager instead,
 where **Software -> Install New -> From: this host -> Media: Media Images**
 reaches the same distribution.
 
-It installs to `/opt/K/Tachytelic/CURL/7.88.1/` and makes the two files public
+It installs to `/opt/K/Scoexpert/CURL/7.88.1/` and makes the two files public
 as `/usr/local/bin/curl` and `/usr/local/etc/ssl/cert.pem`, which is the same
 layout the manual method below produces by hand.
 
 Because it is registered software, you also get:
 
 ```sh
-/etc/custom -p Tachytelic:CURL -l          # every file it owns
-/etc/custom -p Tachytelic:CURL -v strict   # verify mode, owner, size, checksum
-/etc/custom -p Tachytelic:CURL -r          # remove it, symlinks included
+/etc/custom -p Scoexpert:CURL -l          # every file it owns
+/etc/custom -p Scoexpert:CURL -v strict   # verify mode, owner, size, checksum
+/etc/custom -p Scoexpert:CURL -r          # remove it, symlinks included
 ```
 
 `custom` lives at `/etc/custom` and is not on the default `PATH` in a
 non-login shell, so use the full path in scripts.
+
+#### Upgrading from the old Tachytelic package
+
+Releases up to `v1.1.0` installed as `Tachytelic:CURL`. To `custom` that is a
+different product from `Scoexpert:CURL`, so the old one has to come off first.
+It does not refuse to install over the top, which is worse than refusing: it
+renames the old public links aside and leaves both products registered.
+
+**Copy the new VOL files onto the box before you remove the old package.**
+Removing it takes `/usr/local/bin/curl` with it, and SCO's own curl cannot
+fetch from GitHub, so you would have no way to download the replacement.
+
+```sh
+# with the new VOL.000.* files already on the box, in /tmp/curl-vols:
+/etc/custom -p Tachytelic:CURL -r
+/etc/custom -i -z /tmp/curl-vols -p Scoexpert:CURL
+```
+
+If you replaced `cert.pem` with your own CA bundle, back it up first: removing
+the old package deletes it.
 
 ### By hand
 
@@ -252,7 +275,7 @@ scp cacert.pem root@your-sco-host:/usr/local/etc/ssl/cert.pem
 
 If you installed the native package, `/usr/local/etc/ssl/cert.pem` is a
 symlink into `/opt/K`, so that overwrites a file the package owns and
-`custom -p Tachytelic:CURL -v strict` will then report a changed size and
+`custom -p Scoexpert:CURL -v strict` will then report a changed size and
 checksum for it. That is the check doing its job. Either accept the report,
 or keep the replacement bundle somewhere of your own and point at it with
 `--cacert`.
