@@ -60,26 +60,6 @@ Because it is registered software, you also get:
 `custom` lives at `/etc/custom` and is not on the default `PATH` in a
 non-login shell, so use the full path in scripts.
 
-#### Upgrading from the old Tachytelic package
-
-Releases up to `v1.1.0` installed as `Tachytelic:CURL`. To `custom` that is a
-different product from `Scoexpert:CURL`, so the old one has to come off first.
-It does not refuse to install over the top, which is worse than refusing: it
-renames the old public links aside and leaves both products registered.
-
-**Copy the new VOL files onto the box before you remove the old package.**
-Removing it takes `/usr/local/bin/curl` with it, and SCO's own curl cannot
-fetch from GitHub, so you would have no way to download the replacement.
-
-```sh
-# with the new VOL.000.* files already on the box, in /tmp/curl-vols:
-/etc/custom -p Tachytelic:CURL -r
-/etc/custom -i -z /tmp/curl-vols -p Scoexpert:CURL
-```
-
-If you replaced `cert.pem` with your own CA bundle, back it up first: removing
-the old package deletes it.
-
 ### By hand
 
 The binary is **2.1 MB** (statically-linked libcurl + OpenSSL, no runtime
