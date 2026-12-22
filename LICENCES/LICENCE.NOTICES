@@ -1,0 +1,18 @@
+SCO Expert curl
+Copyright (c) 2026 Paul Murana
+
+LICENCE.SCOExpert covers Paul Murana's contributions shipped here, including
+compatibility code, package scripts and documentation. It grants no rights
+to separate build tools or vendor software. Third-party components retain
+their own terms. See LICENCE.LLVM for LLVM compiler-rt 20.1.2 runtime code.
+Read LICENCE.RESTRICTIONS.md for operational limits before installation.
+
+curl 8.24.0 and SCO port changes are distributed with the curl notice in
+COPYING. See LICENCE.OpenSSL for OpenSSL 3.6.5 (Apache 2.0) and LICENCE.zlib
+for zlib 1.4. The SCO port adapts platform support and entropy acquisition.
+
+The 3 December 2026 curl CA extract derives from Mozilla NSS certdata.txt
+under MPL 2.0 (LICENCE.MPL-2.0). Obtain the corresponding source locally
+with gunzip -c LICENCE.certdata.txt.gz > certdata.txt in a fresh directory.
+Its SHA-256 matches the source digest in the installed PEM header.
+The source includes distrust records. Never install it as a CA bundle.
