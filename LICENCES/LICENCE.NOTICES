@@ -5,7 +5,7 @@ LICENCE.SCOExpert covers Paul Murana's contributions shipped here, including
 compatibility code, package scripts and documentation. It grants no rights
 to separate build tools or vendor software. Third-party components retain
 their own terms. See LICENCE.LLVM for LLVM compiler-rt 20.1.2 runtime code.
-Read LICENCE.RESTRICTIONS.md for operational limits before installation.
+See README.md for limits. The package also contains LICENCE.RESTRICTIONS.md.
 
 curl 8.24.0 and SCO port changes are distributed with the curl notice in
 COPYING. See LICENCE.OpenSSL for OpenSSL 3.6.5 (Apache 2.0) and LICENCE.zlib

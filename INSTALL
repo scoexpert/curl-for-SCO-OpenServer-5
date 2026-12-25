@@ -1,15 +1,17 @@
-Installing, upgrading and removing curl 8.24.0
+Installing, upgrading and removing curl 8.24.0 (package 8.24.0a)
 ================================================================================
-Package: Scoexpert:CURL 8.24.0 for SCO OpenServer 5.0.7
+Package: Scoexpert:CURL 8.24.0a for SCO OpenServer 5.0.5, 5.0.6 and 5.0.7
 
 Installation
 ------------
-    gunzip -c curl-8.24.0-vols.tar.gz | tar xf -
-    /etc/custom -i -z `pwd`/curl-8.24.0-vols -p Scoexpert:CURL
+    gunzip -c curl-8.24.0a-vols.tar.gz | tar xf -
+    /etc/custom -i -z `pwd`/curl-8.24.0a-vols -p Scoexpert:CURL
 
-Before installation, check /usr/local/bin/curl, /usr/local/share/curl/cacert.pem
-and /usr/local/ssl/cert.pem. The package refuses to overwrite foreign files.
-Review /var/adm/curl-ccs.log and preserve local changes before retrying.
+Before installation, check /usr/local/bin/curl and
+/usr/local/share/curl/cacert.pem. The package refuses to overwrite a foreign
+file at either. custom prints "Installation complete" even then, so make the
+checks below. The reason is in /var/adm/curl-ccs.log. Preserve local changes
+before retrying.
 If the previous vendor is Tachytelic, back up the existing installation and
 remove that component through custom before installing Scoexpert:CURL.
 
@@ -21,27 +23,47 @@ Check
 
 Certificates
 ------------
-curl reads /usr/local/share/curl/cacert.pem. The OpenSSL command uses
-/usr/local/ssl/cert.pem. Both contain the same authorities. Leave existing
-private SSL directory permissions intact. custom -v checks both copies.
+curl reads /usr/local/share/curl/cacert.pem. For other software the package
+links these two paths to it, unless something is there already:
+    /usr/local/ssl/cert.pem        OpenSSL and the SCO Expert Python packages
+    /usr/local/etc/ssl/cert.pem    the bundle's place in curl 7.88.1
+An existing file or link is kept, and removal leaves it. custom -v does not
+check the links; /var/adm/curl-ccs.log says what was done.
+
+If Python or OpenSSL verifies certificates as root but not as another user,
+/usr/local/ssl or /usr/local/etc/ssl is probably closed to them (mode 0700).
+The package reports this in its log and does not change it. Look at what is
+directly in the two directories. If nothing there is private
+(/usr/local/ssl/private has its own mode), open them:
+    chmod 755 /usr/local/ssl /usr/local/etc/ssl
+Otherwise set this for the programs concerned:
+    SSL_CERT_FILE=/usr/local/share/curl/cacert.pem; export SSL_CERT_FILE
+
 To trust a different set, name it per command (--cacert FILE) or in the
 environment (CURL_CA_BUNDLE=FILE) rather than editing the packaged one. A
 newer curl package brings a newer bundle; that is how it is kept current.
 
 Upgrade
 -------
-Install the new version with custom. From the owner's earlier package
-(Scoexpert:CURL 7.88.1) this is an upgrade of the same component; note that
-the bundle's place changes from /usr/local/etc/ssl/cert.pem to
-the two paths above. Review any local CA additions before upgrading.
+Install the new version with custom. It upgrades Scoexpert:CURL 7.88.1 and
+8.24.0. Additions made to the packaged bundle are lost: save them first.
 If custom asks to confirm the upgrade, choose i to install.
+
+If package 8.24.0 left you without curl: it refused to install where
+/usr/local/ssl/cert.pem already existed, after custom had removed 7.88.1, and
+custom still reported success. Remove what it left, then install this package:
+    /etc/custom -p Scoexpert:CURL -r
+If you installed this package first and custom now says that multiple versions
+exist, remove the old one by its version (two colons):
+    /etc/custom -p Scoexpert:CURL::8.24.0 -r
 
 Removal
 -------
     /etc/custom -p Scoexpert:CURL -r
 
-removes /usr/local/bin/curl and both installed CA files. The openssl command
-of the OpenSSL package then has no default CA bundle until one is put there.
+removes /usr/local/bin/curl, the CA bundle and the links the package made.
+Python and the openssl command then have no default CA bundle until one is put
+there.
 
 Rollback: remove the package, and reinstall the earlier one if wanted.
 
