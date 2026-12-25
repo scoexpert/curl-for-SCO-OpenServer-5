@@ -89,6 +89,10 @@ Use the full path, `/usr/local/bin/curl`, or put `/usr/local/bin` first in your
 - **From the older `Tachytelic:CURL` package:** copy the new package to the
   machine first, then remove the old one with
   `/etc/custom -p Tachytelic:CURL -r` and install.
+- **From a copy you installed by hand:** the package won't overwrite a curl it
+  didn't install, although `custom` still says the installation is complete. Move
+  your copy aside first, then install:
+  `mv /usr/local/bin/curl /usr/local/bin/curl-old`
 
 If you have added your own certificates to the CA file, save a copy first.
 
